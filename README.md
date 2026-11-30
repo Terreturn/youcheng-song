@@ -35,21 +35,11 @@ Open any `.html` file in a text editor (like VS Code, Notepad, or TextEdit). Loo
 ```
 
 ### 2. Updating the Photography Gallery
-1.  Place your photo files in an `images/` folder at the repository root.
-2.  Open `src/pages/photography.html`.
-3.  Replace the placeholder `div`s with `img` tags:
+The 2026 selection lives in `images/2026/`. Each WebP file keeps the original photo number so you can find the source image.
 
-```html
-<!-- DELETE THIS: -->
-<div class="photo-item"><div class="photo-placeholder">Photo 1</div></div>
+To rearrange the wall, move the corresponding `.photo-item` blocks in `src/pages/photography.html`. The photos flow down each column in source order. The gallery uses two columns on narrower screens and three columns from 900px wide.
 
-<!-- ADD THIS: -->
-<div class="photo-item">
-    <img src="../../images/my-photo.jpg" alt="Description of photo" width="1500" height="1000" loading="lazy">
-</div>
-```
-
-The gallery uses two columns on narrower screens and three columns from 900px wide. Photos keep their original proportions without cropping: landscape 3:2 and portrait 2:3 images can sit together in a masonry-style layout. Set each image's `width` and `height` attributes to its actual dimensions to reserve the right amount of space while it loads. The `portrait` class only changes the placeholder's ratio; real images do not need an orientation class or inline sizing styles.
+To replace a photo, add the new image to `images/2026/` and update the block’s `src`, `alt`, `width`, and `height`. Use the exported image dimensions to preserve its proportions while the page loads.
 
 ### 3. Adding Data Science and Sports Analytics Projects
 Open `src/pages/technical.html`. Copy and paste the `<div class="project-card">...</div>` block to create a new entry.
@@ -113,4 +103,4 @@ The site is prepared for publication from the `main` branch, `/(root)` directory
 - In repository Settings → Pages, choose **Deploy from a branch**, **main**, and **/(root)**.
 - After Pages is enabled, pushing changes to `main` automatically updates the website.
 - For this direct deployment, put images in an `images/` folder at the repository root. From pages in `src/pages/`, reference them as `../../images/photo.jpg` so the repository subpath is preserved.
-- Photography currently contains placeholders. Data science and sports analytics projects are marked as coming soon until real project details are supplied.
+- Data science and sports analytics projects are marked as coming soon until real project details are supplied.
