@@ -8,8 +8,31 @@
     <title>Photography | Youcheng Song</title>
     <link rel="stylesheet" href="../styles/base.css" />
     <style>
-        .text-subtitle a {
-            overflow-wrap: anywhere;
+        .gallery-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--spacing-xs) var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .gallery-heading h1 {
+            margin: 0;
+            font-size: clamp(1.875rem, 7vw, var(--font-size-3xl));
+            line-height: 1.15;
+        }
+
+        .instagram-link {
+            padding-block: var(--spacing-xs);
+            font-size: 0.8125rem;
+            color: color-mix(in srgb, var(--color-text-primary) 68%, var(--color-bg));
+            text-underline-offset: 0.2em;
+        }
+
+        .instagram-link:is(:hover, :focus-visible) {
+            color: var(--color-text-primary);
+            text-decoration: underline;
         }
 
         .collection-links {
@@ -88,8 +111,11 @@
     <main>
         <section class="section">
             <div class="container">
-                <h1 class="text-title fade-in-up">Captured Moments.</h1>
-                <p class="text-subtitle fade-in-up delay-100">more photo: <a href="https://www.instagram.com/terreturn/">https://www.instagram.com/terreturn/</a></p>
+                <div class="gallery-heading">
+                    <h1 class="text-title">Captured Moments.</h1>
+                    <a class="instagram-link" href="https://www.instagram.com/terreturn/"
+                        aria-label="more photo: @terreturn on Instagram">more photo: @terreturn <span aria-hidden="true">↗</span></a>
+                </div>
 
                 <nav class="collection-links" aria-label="Photo collections">
                     <a href="#people">People</a>
