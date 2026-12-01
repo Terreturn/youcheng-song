@@ -8,42 +8,66 @@
     <title>Photography | Youcheng Song</title>
     <link rel="stylesheet" href="../styles/base.css" />
     <style>
-        .gallery-grid {
-            --gallery-gap: clamp(12px, 2vw, 24px);
-            column-count: 2;
-            column-gap: var(--gallery-gap);
+        .collection-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+        }
+
+        .collections {
+            --photo-gap: clamp(12px, 1.6vw, 18px);
+            display: grid;
+            gap: var(--spacing-xl);
             margin-top: var(--spacing-xl);
+            align-items: start;
+        }
+
+        .collection h2 {
+            scroll-margin-top: 96px;
+            border-top: 1px solid var(--color-border);
+            padding-top: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .collection-photos {
+            display: grid;
+            gap: var(--photo-gap);
+        }
+
+        .photo-row {
+            display: grid;
+            grid-template-columns: var(--row-columns);
+            gap: var(--photo-gap);
+            align-items: start;
+        }
+
+        .collection-photos img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
         }
 
         @media (min-width: 900px) {
-            .gallery-grid {
-                column-count: 3;
+            .collection-links {
+                display: none;
+            }
+
+            .collections {
+                display: flex;
+                gap: var(--spacing-lg);
+            }
+
+            .collection {
+                min-width: 0;
+                flex: var(--column-weight, 1) 0 calc(var(--gap-offset, 0) * var(--photo-gap));
+            }
+
+            .photo-row {
+                display: contents;
             }
         }
-
-        .photo-item {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            margin-bottom: var(--gallery-gap);
-            break-inside: avoid;
-            background-color: var(--color-surface);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            transition: opacity var(--transition-fast);
-            position: relative;
-        }
-
-        .photo-item:hover {
-            opacity: 0.9;
-        }
-
-        .photo-item img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
     </style>
 </head>
 
@@ -63,35 +87,100 @@
                 <h1 class="text-title fade-in-up">Captured Moments.</h1>
                 <p class="text-subtitle fade-in-up delay-100">A collection of light, shadow, and perspective.</p>
 
-                <div class="gallery-grid fade-in-up delay-200">
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_6698.webp" width="1080" height="720"
-                            alt="A dragon boat crew cuts diagonally across rippling water." />
-                    </div>
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_7214.webp" width="1080" height="1620" loading="lazy"
-                            alt="Palm fronds frame a stone statue and red flowers in an arched courtyard." />
-                    </div>
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_6809.webp" width="1080" height="1620"
-                            alt="Two passengers in silhouette sit beside a sunlit ferry window." />
-                    </div>
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_7051.webp" width="1080" height="720" loading="lazy"
-                            alt="A whale’s tail breaks the blue-gray surface of the sea." />
-                    </div>
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_7479.webp" width="1080" height="720"
-                            alt="A jazz band plays under amber light, seen from behind the audience." />
-                    </div>
-                    <div class="photo-item">
-                        <img src="../../images/2026/DSC_7163.webp" width="1080" height="1620" loading="lazy"
-                            alt="Gold fireworks fill the night sky above a spectator’s raised phone." />
-                    </div>
+                <nav class="collection-links" aria-label="Photo collections">
+                    <a href="#people">People</a>
+                    <a href="#landscapes">Landscapes</a>
+                    <a href="#still-life">Still Life</a>
+                </nav>
+
+                <div class="collections">
+                    <section class="collection" aria-labelledby="people">
+                        <h2 id="people">People</h2>
+                        <div class="collection-photos">
+                            <img src="../../images/2026/DSC_6812.webp" width="1080" height="720"
+                                alt="Two ferry passengers sit beside a window framing a person on deck and a distant sailboat." />
+                            <img src="../../images/2026/DSC_7099.webp" width="1080" height="720" loading="lazy"
+                                alt="People sit on a riverside wall with the city skyline across the water." />
+                            <img src="../../images/2026/DSC_7285.webp" width="1080" height="1620" loading="lazy"
+                                alt="Two visitors seen from behind face an arched courtyard in black and white." />
+                            <img src="../../images/2026/DSC_7300.webp" width="1080" height="720" loading="lazy"
+                                alt="A man bows his head with his palms together in a sunlit crowd." />
+                            <img src="../../images/2026/DSC_7261.webp" width="1080" height="1620" loading="lazy"
+                                alt="A visitor leans on a balcony overlooking a courtyard." />
+                            <img src="../../images/2026/DSC_7479.webp" width="1080" height="720" loading="lazy"
+                                alt="A jazz band plays under amber light, seen from behind the audience." />
+                        </div>
+                    </section>
+
+                    <section class="collection" aria-labelledby="landscapes">
+                        <h2 id="landscapes">Landscapes</h2>
+                        <div class="collection-photos">
+                            <img src="../../images/2026/DSC_7214.webp" width="1080" height="1620"
+                                alt="Palm fronds frame a stone statue and red flowers in an arched courtyard." />
+                            <img src="../../images/2026/DSC_7403.webp" width="1080" height="720" loading="lazy"
+                                alt="An avenue of spreading trees frames a brick path leading to a white house." />
+                            <img src="../../images/2026/DSC_6887-2.webp" width="1080" height="720" loading="lazy"
+                                alt="A distant whale’s tail rises above the water between two out-of-focus onlookers." />
+                            <img src="../../images/2026/DSC_7177.webp" width="1080" height="1620" loading="lazy"
+                                alt="A hand holds up a phone to photograph red and gold fireworks." />
+                            <img src="../../images/2026/DSC_7464.webp" width="1080" height="720" loading="lazy"
+                                alt="Two neon signs light the entrances of a corner building at night." />
+                            <img src="../../images/2026/DSC_7356.webp" width="1080" height="1620" loading="lazy"
+                                alt="Parked cars line a rain-darkened street in a black-and-white cityscape." />
+                            <img src="../../images/2026/DSC_7502.webp" width="1080" height="720" loading="lazy"
+                                alt="A statue of a rider on a rearing horse stands before three church spires." />
+                        </div>
+                    </section>
+
+                    <section class="collection" aria-labelledby="still-life">
+                        <h2 id="still-life">Still Life</h2>
+                        <div class="collection-photos">
+                            <img src="../../images/2026/DSC_7251.webp" width="1080" height="1620"
+                                alt="Sunlight catches a wooden writing desk and a round plate beside a tapestry in a dark room." />
+                            <img src="../../images/2026/DSC_7355.webp" width="1080" height="720" loading="lazy"
+                                alt="A parked motorcycle fills the foreground of a black-and-white street photograph." />
+                            <img src="../../images/2026/DSC_7231.webp" width="1080" height="720" loading="lazy"
+                                alt="A sculpted foot rests on a reddish plinth against a dark background." />
+                            <img src="../../images/2026/DSC_7390.webp" width="1080" height="720" loading="lazy"
+                                alt="A bee rests on the petals of a white flower." />
+                            <img src="../../images/2026/DSC_7496.webp" width="1080" height="720" loading="lazy"
+                                alt="Padlocks and strands of beads hang together along a metal fence." />
+                            <img src="../../images/2026/DSC_7432.webp" width="1080" height="1620" loading="lazy"
+                                alt="Detail of a painting showing red fingernails around a cigarette pack." />
+                        </div>
+                    </section>
                 </div>
             </div>
         </section>
     </main>
+
+    <script>
+        const collections = Array.from(document.querySelectorAll(".collection"), section => {
+            const gallery = section.querySelector(".collection-photos");
+            const photos = Array.from(gallery.querySelectorAll("img"));
+            const ratios = photos.map(photo => Number(photo.getAttribute("width")) / Number(photo.getAttribute("height")));
+
+            // Matching the column widths to the aspect ratios gives both photos in a row the same height.
+            for (let i = 0; i < photos.length; i += 2) {
+                const row = document.createElement("div");
+                row.className = "photo-row";
+                row.style.setProperty("--row-columns", ratios.slice(i, i + 2).map(ratio => `minmax(0, ${ratio}fr)`).join(" "));
+                row.append(...photos.slice(i, i + 2));
+                gallery.append(row);
+            }
+
+            const heightPerWidth = ratios.reduce((sum, ratio) => sum + 1 / ratio, 0);
+            return { section, count: photos.length, heightPerWidth };
+        }).filter(collection => collection.count > 0);
+
+        // A desktop stack's height is its width × heightPerWidth plus the gaps between photos.
+        const maxCount = Math.max(...collections.map(collection => collection.count));
+        const maxHeightPerWidth = Math.max(...collections.map(collection => collection.heightPerWidth));
+        for (const { section, count, heightPerWidth } of collections) {
+            section.style.setProperty("--column-weight", maxHeightPerWidth / heightPerWidth);
+            section.style.setProperty("--gap-offset", (maxCount - count) / heightPerWidth);
+        }
+    </script>
 </body>
 
 </html>

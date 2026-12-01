@@ -37,7 +37,7 @@ Open any `.html` file in a text editor (like VS Code, Notepad, or TextEdit). Loo
 ### 2. Updating the Photography Gallery
 The 2026 selection lives in `images/2026/`. Each WebP file keeps the original photo number so you can find the source image.
 
-To rearrange the wall, move the corresponding `.photo-item` blocks in `src/pages/photography.html`. The photos flow down each column in source order. The gallery uses two columns on narrower screens and three columns from 900px wide.
+The Photography page has three collections: People, Landscapes, and Still Life. To reorder a collection, move its `<img>` elements in `src/pages/photography.html`. At 900px and wider, the collections appear side by side. Narrower screens stack the collections and provide links to each heading.
 
 To replace a photo, add the new image to `images/2026/` and update the block’s `src`, `alt`, `width`, and `height`. Use the exported image dimensions to preserve its proportions while the page loads.
 
