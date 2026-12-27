@@ -42,8 +42,7 @@
             margin-bottom: var(--spacing-sm);
         }
 
-        .profile-headline,
-        .profile-focus {
+        .profile-headline {
             font-size: var(--font-size-sm);
             line-height: 1.65;
             text-wrap: pretty;
@@ -55,14 +54,8 @@
         }
 
         .profile-interests {
+            display: block;
             color: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-text-secondary));
-        }
-
-        .profile-focus {
-            max-width: 34ch;
-            margin-top: var(--spacing-lg);
-            font-style: italic;
-            text-wrap: balance;
         }
 
         .biography-copy p {
@@ -128,8 +121,8 @@
                         <p class="profile-headline">
                             <strong>MS Statistics student @ UIUC</strong>
                             <span class="profile-interests">Football Analytics | Python &amp; SQL</span>
+                            <span class="profile-interests">Data Science | Content Creator</span>
                         </p>
-                        <p class="profile-focus">When one player has the ball, I’m often watching the other ten.</p>
                     </div>
 
                     <section class="biography-copy" aria-labelledby="about-heading">
