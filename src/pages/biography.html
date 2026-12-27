@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="About Youcheng Song: photography, data science, and sports analytics." />
+    <meta name="description" content="Youcheng Song, a statistics master’s student at UIUC, studies off-the-ball movement and high pressing in football using network models." />
     <title>Biography | Youcheng Song</title>
     <link rel="stylesheet" href="../styles/base.css" />
     <style>
         .biography-card {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: var(--spacing-2xl);
-            padding: var(--spacing-2xl);
+            grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+            gap: clamp(var(--spacing-lg), 4vw, var(--spacing-2xl));
+            padding: clamp(var(--spacing-lg), 4vw, var(--spacing-2xl));
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
@@ -38,15 +38,37 @@
             margin-bottom: var(--spacing-md);
         }
 
-        .profile p {
-            color: var(--color-text-secondary);
+        .profile h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .profile-headline,
+        .profile-focus {
             font-size: var(--font-size-sm);
-            line-height: 1.8;
+            line-height: 1.65;
+            text-wrap: pretty;
+        }
+
+        .profile-headline strong {
+            display: block;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .profile-interests {
+            color: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-text-secondary));
+        }
+
+        .profile-focus {
+            max-width: 34ch;
+            margin-top: var(--spacing-lg);
+            font-style: italic;
+            text-wrap: balance;
         }
 
         .biography-copy p {
-            line-height: 1.8;
+            line-height: 1.65;
             margin-bottom: var(--spacing-md);
+            text-wrap: pretty;
         }
 
         .biography-links {
@@ -57,7 +79,13 @@
             font-size: var(--font-size-sm);
         }
 
-        @media (max-width: 680px) {
+        @media (prefers-color-scheme: dark) {
+            .biography-links {
+                --color-accent: #73baff;
+            }
+        }
+
+        @media (max-width: 760px) {
             .biography-card {
                 grid-template-columns: minmax(0, 1fr);
                 gap: var(--spacing-lg);
@@ -97,14 +125,18 @@
                         <img class="profile-photo" src="../../images/youcheng-song.jpg"
                             width="480" height="480" alt="Youcheng Song" />
                         <h1>Youcheng Song</h1>
-                        <p>Photography<br>Data Science<br>Sports Analytics</p>
+                        <p class="profile-headline">
+                            <strong>MS Statistics student @ UIUC</strong>
+                            <span class="profile-interests">Football Analytics | Python &amp; SQL</span>
+                        </p>
+                        <p class="profile-focus">When one player has the ball, I’m often watching the other ten.</p>
                     </div>
 
                     <section class="biography-copy" aria-labelledby="about-heading">
                         <h2 id="about-heading">About me</h2>
-                        <!-- Replace these paragraphs with your full biography when ready. -->
-                        <p>I'm Youcheng Song. Welcome to my personal website, a space for photography, data science, and sports analytics.</p>
-                        <p class="text-body">More about my background and journey will be shared here soon.</p>
+                        <p>I’ve followed football for nearly fifteen years, and I keep coming back to the same question. How do you measure the value of a run that draws a defender away and opens up a pass for a teammate?</p>
+                        <p>I started working with sports data while studying economics and mathematics at the Toulouse School of Economics. I’m now pursuing a master’s in statistics at the University of Illinois Urbana-Champaign.</p>
+                        <p>With NetSI Sport at Northeastern University, I’ve studied off-the-ball movement during a high press. I use network models to predict how likely a team is to win the ball back based on the passing lanes its players close.</p>
                         <div class="biography-links">
                             <a href="photography.html">Explore Photography &rarr;</a>
                             <a href="technical.html">Explore Data Science and Sports Analytics &rarr;</a>
