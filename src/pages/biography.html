@@ -12,7 +12,6 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
             gap: var(--spacing-2xl);
-            margin-top: var(--spacing-xl);
             padding: var(--spacing-2xl);
             background: var(--color-surface);
             border: 1px solid var(--color-border);
@@ -25,21 +24,14 @@
             padding-right: var(--spacing-xl);
         }
 
-        .profile-monogram {
-            display: grid;
-            place-items: center;
-            width: 88px;
-            height: 88px;
+        .profile-photo {
+            width: 144px;
+            height: auto;
             margin-bottom: var(--spacing-lg);
             border-radius: var(--radius-full);
-            background: var(--color-bg);
-            color: var(--color-text-secondary);
-            font-size: var(--font-size-2xl);
-            font-weight: var(--font-weight-semibold);
-            letter-spacing: -0.03em;
         }
 
-        .profile h2,
+        .profile h1,
         .biography-copy h2 {
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-semibold);
@@ -78,6 +70,11 @@
                 padding-right: 0;
                 padding-bottom: var(--spacing-lg);
             }
+
+            .profile-photo {
+                width: 112px;
+                margin-bottom: var(--spacing-md);
+            }
         }
     </style>
 </head>
@@ -95,13 +92,11 @@
     <main>
         <section class="section">
             <div class="container">
-                <h1 class="text-title fade-in-up">Biography.</h1>
-                <p class="text-subtitle fade-in-up delay-100">A little about me.</p>
-
-                <div class="biography-card fade-in-up delay-200">
+                <div class="biography-card fade-in-up">
                     <div class="profile">
-                        <div class="profile-monogram" aria-hidden="true">YS</div>
-                        <h2>Youcheng Song</h2>
+                        <img class="profile-photo" src="../../images/youcheng-song.jpg"
+                            width="480" height="480" alt="Youcheng Song" />
+                        <h1>Youcheng Song</h1>
                         <p>Photography<br>Data Science<br>Sports Analytics</p>
                     </div>
 
