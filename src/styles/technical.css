@@ -1,15 +1,6 @@
 .reading-width .page-heading {
   padding-block: clamp(30px, 4vw, 48px);
-}
-
-.page-heading h1 {
   font-size: clamp(34px, 5vw, 52px);
-}
-
-.page-heading p {
-  margin-top: 10px;
-  color: var(--color-text-secondary);
-  font-size: clamp(14px, 1.5vw, 17px);
 }
 
 .project {
@@ -49,10 +40,6 @@
   text-wrap: pretty;
 }
 
-.project-figure {
-  position: relative;
-}
-
 .figure-link {
   display: block;
   cursor: zoom-in;
@@ -66,24 +53,6 @@
   background: white;
 }
 
-.figure-link > span {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  color: var(--color-text-secondary);
-  font-size: 13px;
-  line-height: 44px;
-}
-
-.figure-link:hover > span {
-  color: var(--color-accent);
-  text-decoration: underline;
-}
-
-figcaption {
-  margin-right: 105px;
-}
-
 @media (max-width: 660px) {
   .project-header {
     flex-direction: column;
@@ -94,8 +63,7 @@ figcaption {
     margin-block: 2px 16px;
   }
 
-  .authors,
-  figcaption .text-link {
+  .authors {
     font-size: 13px;
   }
 }
