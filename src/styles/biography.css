@@ -1,0 +1,92 @@
+.profile {
+  padding-block: clamp(26px, 3.5vw, 44px);
+}
+
+.profile-photo {
+  width: clamp(88px, 10vw, 112px);
+  margin: 0 auto 16px;
+  border-radius: 50%;
+}
+
+.profile h1 {
+  font-size: clamp(36px, 5vw, 54px);
+}
+
+.profile-headline {
+  margin-top: 12px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.profile-headline strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.profile-interests {
+  display: block;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(10px, 3.03vw, 14px);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.education {
+  padding-block: var(--row-space);
+  border-block: 1px solid var(--color-border);
+}
+
+.education-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 24px;
+  margin-top: 20px;
+}
+
+.education-entry h3 {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  font-weight: 620;
+}
+
+.education-entry ul {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  list-style: none;
+}
+
+.education-details {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  text-align: right;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.biography-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding-top: 10px;
+}
+
+@media (max-width: 680px) {
+  .education-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .education-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    text-align: left;
+    font-size: 13px;
+  }
+}

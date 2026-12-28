@@ -1,230 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Youcheng Song’s education in statistics, economics, and mathematics at the University of Illinois Urbana-Champaign and the Toulouse School of Economics." />
     <title>Biography | Youcheng Song</title>
-    <link rel="stylesheet" href="../styles/base.css" />
-    <style>
-        .biography-card {
-            --muted-text: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-text-secondary));
-            max-width: 840px;
-            margin-inline: auto;
-            padding: clamp(var(--spacing-lg), 4vw, var(--spacing-2xl));
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .profile {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr);
-            column-gap: var(--spacing-xl);
-            border-bottom: 1px solid var(--color-divider);
-            padding-bottom: var(--spacing-lg);
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .profile-photo {
-            grid-row: span 2;
-            width: 144px;
-            height: auto;
-            border-radius: var(--radius-full);
-        }
-
-        .profile h1,
-        .education h2 {
-            font-size: var(--font-size-xl);
-            font-weight: var(--font-weight-semibold);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .profile h1 {
-            align-self: end;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .profile-headline {
-            container-type: inline-size;
-            font-size: var(--font-size-sm);
-            line-height: 1.65;
-            color: var(--muted-text);
-        }
-
-        .profile-headline strong {
-            display: block;
-            color: var(--color-text-primary);
-            font-weight: var(--font-weight-medium);
-        }
-
-        .profile-interests {
-            display: block;
-            white-space: nowrap;
-            overflow-x: auto;
-            font-size: clamp(10px, 3.15cqi, var(--font-size-sm));
-        }
-
-        .education-entry {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: var(--spacing-sm) var(--spacing-lg);
-        }
-
-        .education-entry + .education-entry {
-            margin-top: var(--spacing-lg);
-        }
-
-        .education-entry h3 {
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-semibold);
-            text-wrap: balance;
-        }
-
-        .education-entry ul {
-            margin-top: var(--spacing-xs);
-            padding-left: 1.2em;
-            font-size: 16px;
-            line-height: 1.6;
-        }
-
-        .education-details {
-            color: var(--muted-text);
-            font-size: var(--font-size-sm);
-            text-align: right;
-            line-height: 1.8;
-        }
-
-        .education-details p + p {
-            margin-top: var(--spacing-xs);
-        }
-
-        .biography-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-md) var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-            font-size: var(--font-size-sm);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .biography-links {
-                --color-accent: #73baff;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .profile-photo {
-                width: 112px;
-            }
-        }
-
-        @media (max-width: 660px) {
-            .profile {
-                display: block;
-            }
-
-            .profile-photo {
-                margin-bottom: var(--spacing-md);
-            }
-
-            .education-entry {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .education-details {
-                text-align: left;
-                line-height: 1.5;
-            }
-        }
-
-        @media (max-width: 540px) {
-            .container {
-                padding-inline: 3vw;
-            }
-
-            .biography-card {
-                padding: 4vw;
-            }
-
-            .profile-interests {
-                font-family: "Helvetica Neue", Arial, sans-serif;
-                font-size: clamp(10px, 3.4cqi, var(--font-size-sm));
-                letter-spacing: -0.025em;
-            }
-        }
-
-        @media (max-width: 340px) {
-            .container {
-                padding-inline: var(--spacing-xs);
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <header class="header">
-        <nav class="nav" aria-label="Primary navigation">
-            <a href="../../index.html" class="nav-link">Home</a>
-            <a href="biography.html" class="nav-link active" aria-current="page">Biography</a>
-            <a href="photography.html" class="nav-link">Photography</a>
-            <a href="technical.html" class="nav-link">Data Science and Sports Analytics</a>
-        </nav>
+    <link rel="stylesheet" href="../styles/base.css?v=2" />
+    <link rel="stylesheet" href="../styles/biography.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="monogram" href="../../index.html" aria-label="Youcheng Song home">YS<span>.</span></a>
+        <a href="biography.html" aria-current="page">Biography</a>
+        <a href="technical.html">Analytics</a>
+        <a href="photography.html">Photography</a>
+        <a href="contents.html">Contents</a>
+      </nav>
     </header>
 
     <main>
-        <section class="section">
-            <div class="container">
-                <div class="biography-card fade-in-up">
-                    <div class="profile">
-                        <img class="profile-photo" src="../../images/youcheng-song.jpg"
-                            width="480" height="480" alt="Youcheng Song" />
-                        <h1>Youcheng Song</h1>
-                        <p class="profile-headline">
-                            <strong>MS Statistics student @ UIUC</strong>
-                            <span class="profile-interests">Football Analytics | Python &amp; SQL | Data Science | Content Creator</span>
-                            <span>Chinese | English | French</span>
-                        </p>
-                    </div>
+      <div class="reading-width">
+        <div class="profile page-heading">
+          <img class="profile-photo" src="../../images/youcheng-song.jpg" width="480" height="480" alt="Youcheng Song" />
+          <h1>Youcheng Song</h1>
+          <p class="profile-headline">
+            <strong>MS Statistics student @ UIUC</strong>
+            <span class="profile-interests">Football Analytics | Python &amp; SQL | Data Science | Content Creator</span>
+            <span>Chinese | English | French</span>
+          </p>
+        </div>
 
-                    <section class="education" aria-labelledby="education-heading">
-                        <h2 id="education-heading">Education</h2>
-                        <div class="education-entry">
-                            <div>
-                                <h3>University of Illinois Urbana-Champaign</h3>
-                                <ul>
-                                    <li>M.S. in Statistics</li>
-                                </ul>
-                            </div>
-                            <div class="education-details">
-                                <p>Urbana, IL</p>
-                                <p>Sep. 2025 &ndash; May 2027</p>
-                            </div>
-                        </div>
-                        <div class="education-entry">
-                            <div>
-                                <h3>Toulouse School of Economics</h3>
-                                <ul>
-                                    <li>Bachelor’s degree in Economics</li>
-                                    <li>Bachelor’s degree in Mathematics</li>
-                                </ul>
-                            </div>
-                            <div class="education-details">
-                                <p>Toulouse, France</p>
-                                <p>Sep. 2022 &ndash; May 2025</p>
-                            </div>
-                        </div>
-                    </section>
-                    <div class="biography-links">
-                        <a href="photography.html">Explore Photography &rarr;</a>
-                        <a href="technical.html">Explore Data Science and Sports Analytics &rarr;</a>
-                    </div>
-                </div>
+        <section class="education" aria-labelledby="education-heading">
+          <h2 class="eyebrow" id="education-heading">Education</h2>
+          <div class="education-entry">
+            <div>
+              <h3>University of Illinois Urbana-Champaign</h3>
+              <ul>
+                <li>M.S. in Statistics</li>
+              </ul>
             </div>
+            <div class="education-details">
+              <p>Urbana, IL</p>
+              <p>Sep. 2025 &ndash; May 2027</p>
+            </div>
+          </div>
+          <div class="education-entry">
+            <div>
+              <h3>Toulouse School of Economics</h3>
+              <ul>
+                <li>Bachelor’s degree in Economics</li>
+                <li>Bachelor’s degree in Mathematics</li>
+              </ul>
+            </div>
+            <div class="education-details">
+              <p>Toulouse, France</p>
+              <p>Sep. 2022 &ndash; May 2025</p>
+            </div>
+          </div>
         </section>
-    </main>
-</body>
 
+        <div class="biography-links">
+          <a class="text-link" href="photography.html">Explore Photography &rarr;</a>
+          <a class="text-link" href="technical.html">Explore Analytics &rarr;</a>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
