@@ -1,6 +1,6 @@
 .header {
-    background: rgb(12 14 18 / 42%);
-    border-color: rgb(255 255 255 / 12%);
+    background: rgb(12 14 18 / 32%);
+    border-color: rgb(255 255 255 / 10%);
     -webkit-backdrop-filter: blur(18px);
 }
 
@@ -14,67 +14,68 @@
 }
 
 .home {
-    --gutter: max(6vw, 50vw - 680px);
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-}
-
-.home-banner {
     position: relative;
     isolation: isolate;
-    display: flex;
-    align-items: center;
-    min-height: 50vh;
-    min-height: 50dvh;
-    padding: var(--header-height) var(--gutter) 0;
-    background: #111317;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: minmax(190px, 1fr) auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: var(--header-height);
+    background: #101216;
     color: #fff;
 }
 
-.home-photo,
-.home-banner::before {
+/* Extend the photo's colors into the space around the original frame. */
+.home::before {
+    content: "";
     position: absolute;
+    z-index: -2;
+    inset: -90px;
+    background: url("../../images/IMG_5405-small.webp") center 56% / cover no-repeat;
+    filter: blur(56px);
+    opacity: 0.36;
+}
+
+.home-backdrop {
+    position: absolute;
+    z-index: -1;
+    grid-row: 1 / 2;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    container-type: size;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
 }
 
 .home-photo {
-    z-index: -2;
-    object-fit: cover;
-    object-position: 50% 43%;
-}
-
-/* Keep the center of the portrait clear, with contrast behind the text. */
-.home-banner::before {
-    content: "";
-    z-index: -1;
-    background:
-        linear-gradient(90deg, rgb(6 9 14 / 75%), rgb(6 9 14 / 53%) 29%, transparent 52%),
-        linear-gradient(180deg, rgb(6 9 14 / 38%), transparent 38%);
+    /* Keep the full 3:4 frame inside the space above the links. */
+    width: min(100%, 75cqh);
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0.42;
+    mask-image: linear-gradient(90deg, transparent, black 13% 87%, transparent),
+                linear-gradient(transparent, black 10% 90%, transparent);
+    mask-composite: intersect;
 }
 
 .intro {
-    width: min(32vw, 480px);
-    padding-block: var(--spacing-md);
-    text-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+    grid-row: 1;
+    padding: clamp(20px, 12svh - 44px, 92px) var(--spacing-md) 0;
+    text-align: center;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 45%);
 }
 
 .intro h1 {
-    font-size: min(6.6vw, 9vh, 90px);
-    letter-spacing: -0.032em;
-    line-height: 1;
-}
-
-.intro h1 span {
-    display: block;
+    font-size: clamp(32px, min(9.8vw, 8svh), 86px);
+    letter-spacing: -0.035em;
 }
 
 .intro p {
-    margin-top: var(--spacing-md);
-    font-size: clamp(15px, 1.4vw, 20px);
+    margin-top: clamp(8px, 2svh, 16px);
+    font-size: clamp(14px, min(1.4vw, 2.5svh), 19px);
     text-wrap: balance;
 }
 
@@ -82,30 +83,30 @@
     display: grid;
     grid-template-columns: 1fr 1.45fr 1fr;
     gap: var(--spacing-md);
-    margin: auto var(--gutter);
-    padding-block: var(--spacing-lg);
+    width: min(88%, 1200px);
+    margin: 0 auto clamp(20px, 5svh, 64px);
 }
 
 .card-link {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: var(--spacing-md);
-    min-height: clamp(120px, 19vh, 180px);
-    padding: clamp(16px, 2vw, 28px);
-    color: var(--color-text-primary);
-    border: 1px solid var(--color-border);
+    gap: var(--spacing-sm);
+    padding: clamp(16px, 1.8vw, 28px);
+    color: #fff;
+    border: 1px solid rgb(255 255 255 / 22%);
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+    background: rgb(17 20 24 / 42%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .card-link:hover,
 .card-link:focus-visible {
     text-decoration: none;
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-text-secondary);
+    background: rgb(17 20 24 / 68%);
+    border-color: rgb(255 255 255 / 60%);
 }
 
 .card-link h2 {
@@ -116,14 +117,8 @@
 }
 
 .card-link span {
-    color: var(--color-accent);
+    color: rgb(255 255 255 / 84%);
     font-size: var(--font-size-sm);
-}
-
-@media (prefers-color-scheme: dark) {
-    .home-links {
-        --color-accent: #73baff;
-    }
 }
 
 @media (max-width: 560px) {
@@ -132,61 +127,31 @@
     }
 }
 
-/* Let the text sit above the portrait on narrow screens. */
 @media (max-width: 560px), (max-width: 660px) and (orientation: portrait) {
     .home {
-        --gutter: 5vw;
-    }
-
-    .home-banner {
-        align-items: flex-start;
-        min-height: max(284px, 50dvh);
-    }
-
-    .home-photo,
-    .home-banner::before {
-        top: var(--header-height);
-        height: calc(100% - var(--header-height));
-    }
-
-    .home-photo {
-        object-position: 50% min(0px, 40% + 44px);
-    }
-
-    .home-banner::before {
-        background: linear-gradient(180deg, rgb(6 9 14 / 80%), rgb(6 9 14 / 68%) 110px, transparent max(134px, 53%));
+        grid-template-rows: minmax(300px, 1fr) auto;
     }
 
     .intro {
-        width: 100%;
-        text-align: center;
-        padding-block: clamp(12px, 6svh - 22px, 40px) 0;
-    }
-
-    .intro h1 {
-        font-size: clamp(30px, min(10vw, 6svh), 52px);
-    }
-
-    .intro h1 span {
-        display: inline;
+        padding-top: clamp(12px, 11svh - 52px, 80px);
     }
 
     .intro p {
         margin-top: var(--spacing-sm);
-        font-size: var(--font-size-sm);
     }
 
     .home-links {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: var(--spacing-sm);
+        width: 90%;
+        margin-bottom: max(18px, 4svh, env(safe-area-inset-bottom));
     }
 
     .card-link {
         flex-direction: row;
         align-items: center;
-        min-height: clamp(54px, 9svh, 82px);
-        gap: var(--spacing-sm);
-        padding: 12px 14px;
+        min-height: clamp(46px, 6svh, 64px);
+        padding: 10px 14px;
         border-radius: var(--radius-md);
     }
 
@@ -200,37 +165,35 @@
 
     .card-link::after {
         content: "→";
-        color: var(--color-accent);
     }
 }
 
 @media (min-width: 561px) and (max-height: 560px) {
-    .home-photo {
-        object-position: 50% calc(43% + 10px);
-    }
-
     .intro {
-        padding-block: var(--spacing-sm);
+        padding-top: clamp(6px, 9svh - 27px, 24px);
     }
 
     .intro h1 {
-        font-size: min(4.4vw, 8.5vh);
-    }
-
-    .intro h1 span {
-        display: inline;
+        font-size: 8svh;
     }
 
     .intro p {
-        margin-top: var(--spacing-sm);
-        font-size: clamp(12px, 2vw, 14px);
+        margin-top: var(--spacing-xs);
+        font-size: clamp(12px, 3.6svh, 14px);
         line-height: 1.35;
     }
 
+    .home-links {
+        margin-bottom: 3svh;
+    }
+
     .card-link {
-        min-height: 88px;
-        padding: 12px;
+        padding: min(3svh, 12px);
         gap: var(--spacing-xs);
+    }
+
+    .card-link h2 {
+        font-size: clamp(14px, 4svh, 16px);
     }
 }
 
