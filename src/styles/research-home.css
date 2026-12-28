@@ -6,6 +6,8 @@
 }
 
 .research {
+  width: min(94%, 784px);
+  margin: clamp(16px, 20svh - 72px, 144px) auto 0;
   display: grid;
   grid-template-columns: 1fr 39%;
   gap: 5%;
@@ -136,7 +138,7 @@
   }
 
   .tactics {
-    width: min(100%, 312px);
+    width: min(100%, 292px);
     justify-self: center;
   }
 }
