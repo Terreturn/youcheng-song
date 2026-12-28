@@ -1,0 +1,257 @@
+:root {
+  --color-bg: #f7f8fa;
+  --color-text-primary: #151b24;
+  --color-text-secondary: #545f70;
+  --color-border: #d5dbe1;
+  --color-accent: #075daf;
+  --pitch: #123f34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15171b;
+    --color-text-primary: #f3f5fa;
+    --color-text-secondary: #b0bbcb;
+    --color-border: #393f49;
+    --color-accent: #87c2ff;
+    --pitch: #11382f;
+  }
+}
+
+body {
+  width: min(89.2%, 1120px);
+  margin-inline: auto;
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3.2vw, 38px);
+  min-height: clamp(54px, 5vw, 68px);
+  border-bottom: 1px solid var(--color-border);
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-weight: 500;
+}
+
+.home-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
+.monogram {
+  margin-right: auto;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.07em;
+}
+
+.monogram span,
+.home-nav a:hover,
+.research-label {
+  color: var(--color-accent);
+}
+
+a:hover {
+  text-underline-offset: 4px;
+}
+
+h1 {
+  padding-block: clamp(42px, 9vh, 100px);
+  font-size: clamp(42px, 7.6vw, 92px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  text-align: center;
+}
+
+.research {
+  display: grid;
+  grid-template-columns: .96fr 1.16fr;
+  gap: 4vw;
+  align-items: center;
+  padding-block: clamp(32px, 5.6vh, 70px);
+  border-top: 1px solid var(--color-border);
+}
+
+.research-label {
+  font: 500 12px/1.35 var(--font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.research h2 {
+  max-width: 14ch;
+  margin-block: 14px;
+  font-size: clamp(28px, 4.1vw, 48px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.research-copy p {
+  max-width: 40ch;
+  font-size: clamp(15px, 1.65vw, 17px);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.preprint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.tactics {
+  min-width: 0;
+  padding: clamp(12px, 1.5vw, 18px);
+  background: var(--pitch);
+  color: #f8fffa;
+  border-radius: 14px;
+  font-size: clamp(12px, 1.25vw, 14px);
+}
+
+.tactics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.movement {
+  display: flex;
+  padding: 3px;
+  border-radius: 32px;
+  background: #08271f;
+}
+
+.movement label {
+  position: relative;
+}
+
+.movement input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.movement span {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 24px;
+  font-weight: 500;
+}
+
+.movement input:hover + span {
+  background: #225849;
+}
+
+.movement input:checked + span {
+  background: #f8fffa;
+  color: var(--pitch);
+}
+
+.movement input:focus-visible + span {
+  outline: 2px solid #ffb67a;
+  outline-offset: 2px;
+}
+
+.tactics svg {
+  width: 100%;
+  height: auto;
+  margin-block: 10px;
+}
+
+.tactics figcaption {
+  color: #dbeee3;
+}
+
+/* The midfielder, passing lanes and caption share the same radio selection. */
+.closed-lane,
+.tactics:has([value="press"]:checked) .open-lane {
+  opacity: 0;
+}
+
+.tactics:has([value="press"]:checked) .closed-lane {
+  opacity: 1;
+}
+
+.tactics:has([value="press"]:checked) .midfielder {
+  transform: translate(-14px, -56px);
+}
+
+.press-caption,
+.tactics:has([value="press"]:checked) .hold-caption {
+  display: none;
+}
+
+.tactics:has([value="press"]:checked) .press-caption {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .midfielder {
+    transition: transform .42s ease-in-out;
+  }
+
+  .open-lane, .closed-lane {
+    transition: opacity .3s ease;
+  }
+}
+
+@media (pointer: coarse) {
+  .movement span {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    width: 90.6%;
+  }
+
+  h1 {
+    font-size: 10.5vw;
+    padding-block: clamp(36px, 7vh, 64px);
+  }
+
+  .research {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 26px;
+  }
+
+  .research h2, .research-copy p {
+    max-width: none;
+  }
+
+  .research h2 {
+    margin-block: 10px;
+    font-size: clamp(26px, 6.5vw, 36px);
+  }
+
+  .preprint {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-nav {
+    gap: 2.8vw;
+  }
+
+  .movement span {
+    padding-inline: 10px;
+  }
+}
