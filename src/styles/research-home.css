@@ -1,13 +1,38 @@
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(245px, 31vw, 386px);
+  gap: min(2.2vw, 28px);
+}
+
+.portrait-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 43%;
+}
+
+/* Show each quadrant of the square print in one row, avoiding the center seam. */
+.portrait-strip span {
+  aspect-ratio: 1;
+  background: url("../../images/youcheng-song-canvas.webp") left top / 201% 201% no-repeat;
+}
+
+.portrait-strip span:nth-child(2) { background-position: right top; }
+.portrait-strip span:nth-child(3) { background-position: left bottom; }
+.portrait-strip span:nth-child(4) { background-position: right bottom; }
+
 .home-title {
-  padding-block: clamp(40px, 8.5vh, 96px);
-  font-size: clamp(42px, 7.6vw, 92px);
+  font-size: clamp(38px, 7.6vw, 92px);
+  line-height: 1.04;
   text-align: center;
   letter-spacing: -.065em;
 }
 
 .research {
   width: min(94%, 784px);
-  margin: clamp(16px, 20svh - 72px, 144px) auto 0;
+  margin-inline: auto;
   display: grid;
   grid-template-columns: 1fr 39%;
   gap: 5%;
@@ -123,14 +148,33 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 730px) {
+  .home-intro {
+    gap: 20px;
+  }
+
+  .portrait-strip {
+    width: 54%;
+  }
+
   .home-title {
-    font-size: 10.5vw;
-    padding-block: clamp(36px, 7vh, 64px);
+    font-size: 9vw;
   }
 }
 
 @media (max-width: 600px) {
+  .home-intro {
+    min-height: clamp(244px, 56vw, 282px);
+  }
+
+  .portrait-strip {
+    width: 76.5%;
+  }
+
+  .home-title {
+    font-size: 10.2vw;
+  }
+
   .research {
     grid-template-columns: 1fr;
     gap: 6px;
